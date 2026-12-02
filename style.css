@@ -1,0 +1,90 @@
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --cream: #f3ece1;
+  --border: #e5dac9;
+  --espresso: #241b14;
+  --mocha: #5c4b3d;
+  --caramel: #bf6b35;
+  --olive: #43624e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--espresso); min-height: 100vh; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.topbar h1 { font-family: 'Playfair Display', serif; font-size: 1.35rem; }
+.topbar p { font-size: 0.84rem; color: var(--mocha); }
+
+.filter-group { display: flex; align-items: center; gap: 0.6rem; font-size: 0.86rem; flex-wrap: wrap; }
+.filter-group select, .add-task-bar input, .add-task-bar select {
+  padding: 0.55rem 0.85rem; border: 1px solid var(--border); border-radius: 10px;
+  font-family: inherit; font-size: 0.88rem; background: var(--surface); outline: none;
+}
+
+.btn {
+  border: none; border-radius: 999px; padding: 0.58rem 1.15rem;
+  font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+}
+.btn-primary { background: var(--caramel); color: #fff; }
+.btn-outline { background: var(--cream); color: var(--espresso); border: 1px solid var(--border); }
+
+.main-wrap { padding: 1.5rem 1.25rem 3rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+.add-task-bar {
+  display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.65rem;
+  background: var(--surface); padding: 1rem; border-radius: 16px; border: 1px solid var(--border);
+}
+
+.kanban-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; align-items: start; }
+.kanban-col {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 16px; padding: 0.9rem; min-height: 360px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.kanban-col.drag-over { border-color: var(--caramel); background: #efe4d3; }
+
+.col-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; }
+.col-header h2 { font-family: 'Playfair Display', serif; font-size: 1.08rem; }
+.col-count {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700;
+  background: var(--surface); padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--border);
+}
+
+.col-list { display: flex; flex-direction: column; gap: 0.65rem; min-height: 290px; }
+
+.task-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 0.85rem; cursor: grab; box-shadow: 0 4px 12px rgba(36, 27, 20, 0.04);
+}
+.task-card:active { cursor: grabbing; }
+.task-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; }
+
+.badge { font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; }
+.badge-High { background: #fde8e4; color: #b53d29; }
+.badge-Medium { background: #fef3c7; color: #9a5b13; }
+.badge-Low { background: #e3efe7; color: #2f5e40; }
+
+.task-card h3 { font-size: 0.92rem; line-height: 1.4; margin-bottom: 0.7rem; }
+
+.card-controls { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.move-btns { display: flex; gap: 0.3rem; }
+.mini-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--mocha);
+  border-radius: 6px; padding: 0.2rem 0.45rem; font-size: 0.75rem; cursor: pointer;
+}
+.mini-btn:hover { background: var(--espresso); color: #fff; }
+.del-btn { border: none; background: transparent; color: #a34d3b; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+
+.footer { text-align: center; padding: 1.5rem; font-size: 0.84rem; color: var(--mocha); }
+.footer a { color: var(--caramel); font-weight: 600; text-decoration: none; }
+
+@media (max-width: 960px) {
+  .kanban-board { grid-template-columns: repeat(2, 1fr); }
+  .add-task-bar { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .kanban-board { grid-template-columns: 1fr; }
+}

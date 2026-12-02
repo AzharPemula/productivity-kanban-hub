@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productivity Kanban Hub — Task &amp; Sprint Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>📋 Productivity Kanban Hub</h1>
+        <p>Manajemen Alur Kerja &amp; Sprint Tim Interaktif</p>
+      </div>
+      <div class="filter-group">
+        <label for="priorityFilter">Filter Prioritas:</label>
+        <select id="priorityFilter">
+          <option value="all">Semua</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <button id="resetBoardBtn" class="btn btn-outline">Reset Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <form id="addTaskForm" class="add-task-bar">
+      <input type="text" id="taskTitleInput" placeholder="Judul tugas baru (cth: Integrasi API Login)..." maxlength="75" required />
+      <select id="taskPriorityInput">
+        <option value="High">Prioritas: High</option>
+        <option value="Medium" selected>Prioritas: Medium</option>
+        <option value="Low">Prioritas: Low</option>
+      </select>
+      <select id="taskStatusInput">
+        <option value="todo">To Do</option>
+        <option value="progress">In Progress</option>
+        <option value="review">Review</option>
+        <option value="done">Done</option>
+      </select>
+      <button type="submit" class="btn btn-primary">+ Tambah Kartu</button>
+    </form>
+
+    <section class="kanban-board" id="kanbanBoard">
+      <div class="kanban-col" data-status="todo">
+        <div class="col-header">
+          <h2>To Do</h2>
+          <span class="col-count" id="count-todo">0</span>
+        </div>
+        <div class="col-list" id="col-todo"></div>
+      </div>
+
+      <div class="kanban-col" data-status="progress">
+        <div class="col-header">
+          <h2>In Progress</h2>
+          <span class="col-count" id="count-progress">0</span>
+        </div>
+        <div class="col-list" id="col-progress"></div>
+      </div>
+
+      <div class="kanban-col" data-status="review">
+        <div class="col-header">
+          <h2>Review</h2>
+          <span class="col-count" id="count-review">0</span>
+        </div>
+        <div class="col-list" id="col-review"></div>
+      </div>
+
+      <div class="kanban-col" data-status="done">
+        <div class="col-header">
+          <h2>Done</h2>
+          <span class="col-count" id="count-done">0</span>
+        </div>
+        <div class="col-list" id="col-done"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Demo Interaktif oleh <a href="https://azharpemula.github.io/portofolio/" target="_blank" rel="noopener">Muhammad Azhar Firdaus</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
